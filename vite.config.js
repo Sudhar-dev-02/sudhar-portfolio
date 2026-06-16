@@ -13,6 +13,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  base: "/sudhar-portfolio/",
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

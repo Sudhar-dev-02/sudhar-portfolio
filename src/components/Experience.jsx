@@ -7,13 +7,14 @@ const timeline = [
     icon: Briefcase,
     role: "Full Stack Developer",
     company: "Hrify Digital",
-    period: "Aug 2025 – Present",
+    period: "June 2025 – June 2026",
     items: [
-      "React Development",
-      "Firebase Integration",
-      "Responsive UI Development",
-      "Form Management",
-      "Performance Optimization",
+      "Responsive UI building in React & frontend performance optimization",
+      "MERN stack application architecture and deployment",
+      "RESTful API development using Node.js & Express.js",
+      "MongoDB database design, optimization, and CRUD operations",
+      "Authentication and secure routing with JWT and Firebase",
+      
     ],
   },
   {

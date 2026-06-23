@@ -17,9 +17,6 @@ export function Footer() {
         <div className="grid md:grid-cols-3 gap-8 items-start">
           <div>
             <div className="flex items-center gap-2 font-display font-bold text-2xl">
-              <span className="grid h-10 w-10 place-items-center rounded-lg bg-white/15 dark:bg-card backdrop-blur dark:shadow-glow">
-                SP
-              </span>
               Sudharsan P
             </div>
             <p className="mt-3 text-sm opacity-90 max-w-xs dark:text-muted-foreground">
@@ -43,13 +40,19 @@ export function Footer() {
           <div>
             <h4 className="font-semibold mb-3">Connect</h4>
             <div className="flex gap-3">
-              {[Github, Linkedin, Mail].map((I, i) => (
+              {[
+                { icon: Github, href: "https://github.com/Sudhar-dev-02" },
+                { icon: Linkedin, href: "https://www.linkedin.com/in/sudharsan-panneerselvam/" },
+                { icon: Mail, href: "mailto:sudharsanp300@gmail.com" },
+              ].map((s, i) => (
                 <a
                   key={i}
-                  href="#"
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
                   className="grid h-10 w-10 place-items-center rounded-full bg-white/15 dark:bg-card backdrop-blur hover:bg-white hover:text-primary dark:hover:bg-primary dark:hover:text-primary-foreground transition-colors"
                 >
-                  <I className="h-5 w-5" />
+                  <s.icon className="h-5 w-5" />
                 </a>
               ))}
             </div>

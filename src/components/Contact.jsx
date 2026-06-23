@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Section, SectionHeader } from "./Section";
 
 export function Contact() {
-  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
 
   const submit = (e) => {
     e.preventDefault();
@@ -14,18 +14,23 @@ export function Contact() {
     if (!form.name.trim()) return toast.error("Name required");
     if (!form.email.trim()) return toast.error("Email required");
     if (!/^\S+@\S+\.\S+$/.test(form.email)) return toast.error("Invalid email");
-    if (!form.subject.trim()) return toast.error("Subject required");
     if (!form.message.trim()) return toast.error("Message required");
 
-    toast.success("Message sent! I'll get back to you shortly.");
-    setForm({ name: "", email: "", subject: "", message: "" });
+    const whatsappNum = "916379934922";
+    const textMessage = `Hi Sudharsan,\n\nName: ${form.name.trim()}\nEmail: ${form.email.trim()}\nMessage: ${form.message.trim()}`;
+    const encodedText = encodeURIComponent(textMessage);
+    const whatsappUrl = `https://wa.me/${whatsappNum}?text=${encodedText}`;
+    
+    window.open(whatsappUrl, "_blank");
+    toast.success("Redirecting to WhatsApp...");
+    setForm({ name: "", email: "", message: "" });
   };
 
   const socials = [
-    { icon: Github, label: "GitHub", href: "https://github.com" },
-    { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com" },
-    { icon: Mail, label: "Email", href: "mailto:sudharsan@example.com" },
-    { icon: Phone, label: "Phone", href: "tel:+910000000000" },
+    { icon: Github, label: "GitHub", href: "https://github.com/Sudhar-dev-02" },
+    { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/sudharsan-panneerselvam/" },
+    { icon: Mail, label: "Email", href: "mailto:sudharsanp300@gmail.com" },
+    { icon: Phone, label: "Phone", href: "tel:+916379934922" },
   ];
 
   return (
@@ -83,23 +88,25 @@ export function Contact() {
           className="rounded-3xl p-8 glass-strong space-y-4"
         >
           <div className="grid sm:grid-cols-2 gap-4">
-            <Field label="Name" value={form.name} onChange={(v) => setForm({ ...form, name: v })} />
+            <Field
+              label="Name"
+              placeholder="HR's Sweet Name"
+              value={form.name}
+              onChange={(v) => setForm({ ...form, name: v })}
+            />
             <Field
               label="Email"
+              placeholder="Enter your email"
               type="email"
               value={form.email}
               onChange={(v) => setForm({ ...form, email: v })}
             />
           </div>
-          <Field
-            label="Subject"
-            value={form.subject}
-            onChange={(v) => setForm({ ...form, subject: v })}
-          />
           <div>
             <label className="text-sm font-medium">Message</label>
             <textarea
               rows={6}
+              placeholder="Turning challenges into opportunities and ideas into impactful solutions."
               value={form.message}
               onChange={(e) => setForm({ ...form, message: e.target.value })}
               maxLength={1000}
@@ -118,12 +125,13 @@ export function Contact() {
   );
 }
 
-function Field({ label, value, onChange, type = "text" }) {
+function Field({ label, placeholder, value, onChange, type = "text" }) {
   return (
     <div>
       <label className="text-sm font-medium">{label}</label>
       <input
         type={type}
+        placeholder={placeholder}
         value={value}
         maxLength={255}
         onChange={(e) => onChange(e.target.value)}

@@ -5,7 +5,7 @@ import { About } from "@/components/About";
 import { Skills } from "@/components/Skills";
 import { Experience } from "@/components/Experience";
 import { Projects } from "@/components/Projects";
-import { Achievements } from "@/components/Achievements";
+// import { Achievements } from "@/components/Achievements";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { Loader } from "@/components/Loader";
@@ -24,7 +24,7 @@ export default function Index() {
         <Skills />
         <Experience />
         <Projects />
-        <Achievements />
+        {/* <Achievements /> */}
         <Contact />
       </main>
       <Footer />

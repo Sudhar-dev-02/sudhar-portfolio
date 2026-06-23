@@ -45,7 +45,7 @@ export function Skills() {
                 <li key={s} className="group">
                   <div className="flex items-center justify-between text-sm font-medium">
                     <span>{s}</span>
-                    <span className="text-muted-foreground text-xs">Pro</span>
+                    {/* <span className="text-muted-foreground text-xs">Pro</span> */}
                   </div>
                   <div className="mt-1.5 h-1.5 rounded-full bg-accent overflow-hidden">
                     <motion.div

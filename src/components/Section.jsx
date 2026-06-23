@@ -30,7 +30,7 @@ export function SectionHeader({ eyebrow, title, description }) {
 
 export function Section({ id, children, className = "" }) {
   return (
-    <section id={id} className={`relative py-24 ${className}`}>
+    <section id={id} className={`relative py-12 ${className}`}>
       <div className="mx-auto max-w-7xl px-6 lg:px-10">{children}</div>
     </section>
   );

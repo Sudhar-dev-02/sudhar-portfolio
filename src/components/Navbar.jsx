@@ -44,10 +44,7 @@ export function Navbar() {
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10 h-16 flex items-center justify-between">
         <a href="#home" className="flex items-center gap-2 font-display font-bold text-xl">
-          <span className="grid h-9 w-9 place-items-center rounded-lg gradient-primary text-primary-foreground shadow-glow">
-            SP
-          </span>
-          <span className="hidden sm:inline">
+          <span>
             Sudharsan<span className="text-primary">.</span>
           </span>
         </a>

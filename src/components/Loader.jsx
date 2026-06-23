@@ -22,7 +22,7 @@ export function Loader() {
               <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-primary animate-spin" />
               <div className="absolute inset-2 rounded-full gradient-primary opacity-20 animate-pulse" />
               <div className="absolute inset-0 grid place-items-center font-display font-bold gradient-text">
-                SP
+                Hii
               </div>
             </div>
             <p className="mt-4 text-sm text-muted-foreground tracking-widest uppercase">Loading</p>
